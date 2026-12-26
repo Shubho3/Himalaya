@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { ButtonLink, Container } from "@/components/ui";
-import { ParallaxFrame, Reveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
+import { defaultCarouselSlides } from "@/data/carousel";
 import type { HomePageData } from "@/types";
+import { HeroCarousel } from "./HeroCarousel";
 import styles from "./HeroSection.module.css";
 
 interface HeroSectionProps {
@@ -50,17 +51,7 @@ export function HeroSection({ data }: HeroSectionProps) {
         </div>
 
         <Reveal immediate delay={0.22} y={20}>
-          <ParallaxFrame className={styles.mediaFrame} distance={28}>
-            <Image
-              src={data.image.src}
-              alt={data.image.alt}
-              width={data.image.width}
-              height={data.image.height}
-              priority
-              sizes="(max-width: 1280px) 100vw, 1216px"
-              className={styles.heroImage}
-            />
-          </ParallaxFrame>
+          <HeroCarousel slides={defaultCarouselSlides} />
         </Reveal>
 
         <dl className={styles.statsRow}>
