@@ -1,0 +1,85 @@
+/*
+ * Himalaya Air Cooler Design Tokens — Cool Alpine Editorial
+ * Single source of truth for palette, spacing, typography, radii, elevation, and motion.
+ * Never hard-code raw hex colors, durations, or easing curves inside component CSS Modules.
+ */
+
+:root {
+  /* Palette — Cool Alpine Editorial */
+  --color-bg: #f7f9fa;
+  --color-surface: #edf2f4;
+  --color-surface-elevated: #ffffff;
+  --color-ink: #111a20;
+  --color-ink-secondary: #3b4b54;
+  --color-ink-muted: #5c6f79;
+  --color-accent: #1d5956;
+  --color-accent-hover: #144240;
+  --color-accent-contrast: #f7f9fa;
+  --color-accent-cool: #4d7380;
+  --color-accent-tint: #e2eceb;
+  --color-border: rgba(17, 26, 32, 0.11);
+  --color-border-strong: rgba(17, 26, 32, 0.22);
+  --color-backdrop: rgba(17, 26, 32, 0.42);
+  --color-focus-ring: rgba(29, 89, 86, 0.48);
+
+  /* Typography */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.45vw, 1.5625rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem);
+  --text-3xl: clamp(2.625rem, 1.85rem + 3vw, 4.75rem);
+
+  --leading-tight: 1.03;
+  --leading-snug: 1.18;
+  --leading-normal: 1.6;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.09em;
+
+  /* Spacing Rhythm (4px base unit) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4.5rem, 3rem + 5vw, 8rem);
+
+  /* Layout */
+  --container-max: 80rem;
+  --container-narrow: 48rem;
+  --container-gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 4.5rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-soft: 0 18px 42px -22px rgba(17, 26, 32, 0.16);
+  --shadow-panel: -16px 0 48px -20px rgba(17, 26, 32, 0.2);
+
+  /* Layers */
+  --z-base: 1;
+  --z-header: 40;
+  --z-overlay: 60;
+  --z-modal: 80;
+
+  /* Motion Curves & Durations (mirrored in src/components/motion/presets.ts) */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 640ms;
+}
