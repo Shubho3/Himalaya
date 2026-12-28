@@ -1,0 +1,4 @@
+:HL["/Himalaya/v2/_next/static/chunks/1tpls0g_ankoj.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"PICD9f8J1lXgtUiEteyW0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

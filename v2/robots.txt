@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://shubho3.github.io/Himalaya/v2/sitemap.xml

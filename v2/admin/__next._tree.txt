@@ -1,0 +1,7 @@
+:HL["/Himalaya/v2/_next/static/chunks/1tpls0g_ankoj.css","style"]
+:HL["/Himalaya/v2/_next/static/media/anek_devanagari_800-s.p.3kq9_skxuf6_g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Himalaya/v2/_next/static/media/anek_latin_variable-s.p.1eq3sfm6t03ua.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/Himalaya/v2/_next/static/chunks/11hnvh-e9va66.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"admin","h":96,"c":"$Q2"}]]
+0:{"b":"PICD9f8J1lXgtUiEteyW0","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
