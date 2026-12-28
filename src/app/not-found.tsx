@@ -1,23 +1,17 @@
-import { ButtonLink, Container, Section } from "@/components/ui";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <Section>
-      <Container narrow>
-        <p className="eyebrow">404</p>
-        <h1 className="display-title" style={{ marginTop: "var(--space-3)" }}>
-          Page not found.
-        </h1>
-        <p
-          className="lead"
-          style={{ marginTop: "var(--space-4)", marginBottom: "var(--space-6)" }}
-        >
+    <main className="band">
+      <div className="in">
+        <h1>Page not found.</h1>
+        <p style={{ margin: "18px 0 24px" }}>
           The page you are looking for does not exist or may have moved.
         </p>
-        <ButtonLink id="not-found-home" href="/">
-          Return Home
-        </ButtonLink>
-      </Container>
-    </Section>
+        <Link className="btn" href="/">
+          Return home
+        </Link>
+      </div>
+    </main>
   );
 }

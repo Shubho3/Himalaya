@@ -1,55 +1,47 @@
-import type { Metadata, Viewport } from "next";
-import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata } from "next";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
-import { Footer, Header } from "@/components/layout";
-import { MotionProvider, SmoothScrollProvider } from "@/components/motion";
+import { loadSiteContent } from "@/content/load";
 import { buildMetadata } from "@/lib/seo";
 import "./globals.css";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
+const anekLatin = localFont({
+  src: "../fonts/anek-latin-variable.woff2",
+  weight: "100 800",
+  variable: "--font-anek-latin",
   display: "swap",
-  weight: ["400", "500"],
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
+const anekDevanagari = localFont({
+  src: "../fonts/anek-devanagari-800.woff2",
+  weight: "800",
+  variable: "--font-anek-devanagari",
   display: "swap",
-  weight: ["400", "500", "600"],
 });
 
-export const metadata: Metadata = buildMetadata();
-
-export const viewport: Viewport = {
-  themeColor: "#f7f9fa",
-  width: "device-width",
-  initialScale: 1,
-};
-
-interface RootLayoutProps {
-  children: ReactNode;
+export function generateMetadata(): Metadata {
+  return buildMetadata();
 }
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: { children: ReactNode }) {
+  const content = loadSiteContent();
+  const initialLookStyle = {
+    ["--hot" as string]: content.look.hot,
+    ["--sky" as string]: content.look.sky,
+    ["--blue" as string]: content.look.blue,
+    ["--pink" as string]: content.look.pink,
+    ["--rose" as string]: content.look.rose,
+    ["--ink" as string]: content.look.ink,
+  };
+
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${plusJakartaSans.variable}`}
+      className={`${anekLatin.variable} ${anekDevanagari.variable}`}
+      style={initialLookStyle}
     >
-      <body>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <MotionProvider>
-          <SmoothScrollProvider>
-            <Header />
-            <main id="main-content">{children}</main>
-            <Footer />
-          </SmoothScrollProvider>
-        </MotionProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,83 +1,53 @@
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-.list {
-  border-top: 1px solid var(--color-border-strong);
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 28px 60px;
 }
 
 .item {
-  border-bottom: 1px solid var(--color-border);
+  border-top: 2px solid var(--ink);
 }
 
-.trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-block: 1.25rem;
-  border: none;
-  background: transparent;
-  text-align: left;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.02rem + 0.35vw, 1.4rem);
-  font-weight: 400;
-  letter-spacing: var(--tracking-snug);
-  color: var(--color-ink);
+.item:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+.summary {
+  list-style: none;
   cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-out-quint);
-}
-
-.trigger:hover {
-  color: var(--color-accent);
-}
-
-.icon {
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.25;
+  padding: 18px 44px 14px 0;
   position: relative;
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
 }
 
-.icon::before,
-.icon::after {
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
   content: "";
   position: absolute;
-  inset: 50% 0 auto 0;
-  height: 1.5px;
-  background-color: var(--color-ink-muted);
-  transform: translateY(-50%);
-  transition:
-    transform var(--duration-base) var(--ease-out-quint),
-    opacity var(--duration-base) var(--ease-out-quint);
+  right: 4px;
+  top: 22px;
+  width: 22px;
+  height: 14px;
+  background-color: var(--pink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: rotate var(--duration-base) var(--ease-spring);
 }
 
-.icon::after {
-  transform: translateY(-50%) rotate(90deg);
-}
-
-.icon[data-open="true"]::after {
-  transform: translateY(-50%) rotate(0deg);
-  opacity: 0;
-}
-
-.answerWrap {
-  padding-bottom: 1.375rem;
-  padding-right: var(--space-7);
+.item[open] .summary::after {
+  rotate: 180deg;
 }
 
 .answer {
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-ink-secondary);
+  padding: 0 44px 20px 0;
 }
 
-@media (max-width: 640px) {
-  .answerWrap {
-    padding-right: 0;
+@media (max-width: 760px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

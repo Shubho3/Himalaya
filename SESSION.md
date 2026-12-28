@@ -2,34 +2,34 @@
 
 > **Read this file FIRST in every new session.** It holds all context required to begin work without scanning the entire repository. Update it before finishing any session.
 
-**Last updated:** 2026-12-26  
-**Status:** Complete Himalaya Air Cooler showcase pushed to `main`; live customer demo published via `gh-pages` at https://shubho3.github.io/Himalaya/  
-**Repository:** `Shubho3/Himalaya` (`main`: Next.js 16 app, `gh-pages`: static single-file live demo)
+**Last updated:** 2026-12-28  
+**Status:** v2 redesign (**Cool Indian Sign-Painting** + 14-tab browser-local `/admin`) built, verified, committed, and pushed on branch **`redesign`**, and deployed to **`/v2/`** on `gh-pages` at https://shubho3.github.io/Himalaya/v2/ (`main` and v1 at `/` left untouched).  
+**Repository:** `Shubho3/Himalaya` (`main`: v1 showcase, `gh-pages`: v1 live demo, `redesign`: v2 static Next.js 16 app)
 
 ---
 
 ## 1. Quick Snapshot
 
-- **Brand / Domain:** **Himalaya Air Cooler** — info website showcasing high-airflow **Desert Air Coolers** for Indian summers
-- **Aesthetic Direction:** **Cool Alpine Editorial** — crisp alabaster/ice-mist white, deep slate ink, cool spruce-teal accent, calm airy motion
-- **Framework:** Next.js `^16.4.3` (App Router, React `^19.0.0`, TypeScript `^5.8.0`, Node `>=20.9.0`)
-- **Styling:** Vanilla CSS design tokens + CSS Modules (NO Tailwind CSS unless explicitly requested)
-- **Animation:** `motion` `^14.0.0` (import from `motion/react`) + `lenis` `^1.3.26` (import from `lenis/react`)
-- **Linting:** ESLint CLI (`eslint .`) via flat config `eslint.config.mjs` (`next lint` was removed in Next.js 16)
-- **Data layer:** Local typed TypeScript modules in `src/data/` (structured to swap cleanly to a Headless CMS later)
+- **Brand / Domain:** **Himalaya Air Cooler** — interactive desert air cooler showcase with room finder, cooling estimator, exploded build view, order truck, compare table, FAQ, and browser-local demo admin
+- **Aesthetic Direction:** **Cool Indian Sign-Painting** (`--hot`, `--sky`, `--blue`, `--pink`, `--rose`, `--ink`), `Anek Latin` variable (`font-stretch: 75% 125%`) + `Anek Devanagari` 800
+- **Framework:** Next.js `16.5.3` (App Router, React `19`, TypeScript `5.8`, Node `>=20.9.0`, `output: "export"`, `trailingSlash: true`, optional `NEXT_PUBLIC_BASE_PATH`)
+- **Styling:** Vanilla CSS design tokens + CSS Modules (NO Tailwind CSS, NO CSS-in-JS)
+- **Motion:** Native GPU CSS + SVG + Verlet ribbon `<canvas>` + `prefers-reduced-motion` via `useReducedMotion()` (`lenis` and `motion` removed on `redesign`)
+- **Data layer:** No database, no Supabase, no login — demo-only `src/content/default.json` validated by **Zod v4** (`src/content/schema.ts`), with live browser-local overrides in `localStorage` (`himalaya-preview-content-v1` and `himalaya-preview-enquiries-v1`)
+- **Testing:** Node 22 native test runner (`node --experimental-strip-types --test src/lib/__tests__/*.test.ts`)
 
 ---
 
-## 2. Locked Decisions & Constraints
+## 2. Locked Decisions & Constraints (`redesign` Branch)
 
-- **Next.js 16** (not 15 — Next.js 15 reached EOL on 2026-10-21).
-- **No `framer-motion` package** — always install/import `motion` (`motion/react` for Client Components, `motion/react-client` for Server Components).
-- **No `@studio-freight/react-lenis`** — always import `ReactLenis` / `useLenis` from `lenis/react`.
-- **Single animation loop:** `SmoothScrollProvider` drives Lenis inside Motion's `frame.setup(update, true)` so scroll writes happen before Motion's `read` step.
-- **No Tailwind CSS**, no CSS-in-JS runtime, no raw hex colors or hardcoded durations in `src/components/`.
-- **Server Components by default** — `"use client"` is kept strictly on leaf interactive/motion components (`MobileMenu`, `ModelsInteractiveGrid`, `FaqAccordion`, `src/components/motion/*`).
-- **React Hooks v7 strict rules** (`eslint-config-next@16`): avoid calling `setState` synchronously inside `useEffect` (use `useSyncExternalStore` as in `src/hooks/useMediaQuery.ts`).
-- **Accessibility:** Dual-layer reduced motion (`<MotionConfig reducedMotion="user">` + `useReducedMotion()`), `lenis.stop()/start()` + `data-lenis-prevent` + Escape close on drawers/modals, semantic `<dl>` / `<table>` / `<nav>`, single `<h1>`.
+- **Branch isolation:** All v2 work lives on `redesign`; `main` and `gh-pages` remain untouched.
+- **No DB / No Cloudflare / No login:** Static export only (`out/`), compatible with GitHub Pages via optional `NEXT_PUBLIC_BASE_PATH` (default `""`).
+- **Footer Admin link stays visible** for easy demoing (`/admin`, `noindex`, disallowed in `robots.txt`).
+- **Default content & photos:** Extracted verbatim from `himalaya-preview.html` into `src/content/default.json`, `src/fonts/`, and `public/images/site/photo-1..5.webp` via `scripts/extract-content.mjs`.
+- **Live sync:** `SiteContentProvider` and `AdminDesk` both use `useSyncExternalStore` over `localStorage` (plus custom same-tab events) so edits and submitted enquiries sync live without violating React Hooks v7 rules.
+- **No `lenis`, `motion`, or `framer-motion`:** Legacy v1 packages and files were removed on `redesign`.
+- **CSS Modules & tokens only:** All brand colors, fonts, z-index layers, durations, and easings live in `src/styles/tokens.css`.
+- **Accessibility:** Semantic landmarks, single `<h1>` per route (`/` and `/admin`), keyboard-accessible fan speed knob, `prefers-reduced-motion` support, contrast warnings in Admin → Colours.
 
 ---
 
@@ -37,127 +37,137 @@
 
 ```text
 /
-├── AGENTS.md                        # AI coding rules & workflow (auto-loaded by agents)
+├── AGENTS.md                        # AI coding rules (note: references v1 motion/lenis rules)
 ├── SESSION.md                       # THIS FILE — fast-start handoff context
-├── README.md                        # Quick human setup & doc index
-├── package.json                     # Next.js 16, React 19, Motion 14, Lenis 1.3.26+
-├── tsconfig.json                    # Strict TS, noUncheckedIndexedAccess, @/* -> src/*
-├── next.config.ts                   # AVIF/WebP images, strict mode, no poweredByHeader
+├── package.json                     # v2.0.0: Next 16, React 19, Zod 4 (no lenis/motion)
+├── tsconfig.json                    # Strict TS, noUncheckedIndexedAccess, allowImportingTsExtensions
+├── next.config.ts                   # output: "export", trailingSlash: true, optional basePath
 ├── eslint.config.mjs                # Flat ESLint config (core-web-vitals + typescript)
-├── .env.example                     # NEXT_PUBLIC_SITE_URL
-├── public/images/
-│   ├── hero/himalaya-hero.jpg       # 1344x756 (16:9) — sunlit Indian living room lifestyle hero
-│   ├── coolers/crest-65.jpg         # 1152x864 (4:3) — Crest 65 desert cooler studio shot
-│   ├── coolers/apex-90.jpg          # 1152x864 (4:3) — Apex 90 desert cooler studio shot
-│   ├── coolers/summit-110.jpg       # 1152x864 (4:3) — Summit 110 desert cooler studio shot
-│   └── details/honeycomb-detail.jpg # 1152x864 (4:3) — glistening honeycomb cooling pads macro
-├── docs/
-│   ├── ANIMATION_GUIDELINES.md      # Curves, GPU rules, Lenis sync, reduced-motion QA
-│   └── ARCHITECTURE.md              # Layer rules, adding pages/sections, CMS migration
+├── scripts/
+│   └── extract-content.mjs          # Reusable font/photo/JSON extractor from preview HTML
+├── public/images/site/
+│   ├── photo-1.webp                 # Hero & Obsidian 110 (deduplicated)
+│   ├── photo-2.webp                 # Cooler/pad asset
+│   ├── photo-3.webp                 # Cooler asset
+│   ├── photo-4.webp                 # Cooler asset
+│   └── photo-5.webp                 # Cooler asset
 └── src/
+    ├── fonts/
+    │   ├── anek-latin-variable.woff2
+    │   └── anek-devanagari-800.woff2
+    ├── content/
+    │   ├── default.json             # Extracted v2 default site content & 4 models
+    │   ├── schema.ts                # Zod v4 schema + inferred TypeScript types
+    │   ├── load.ts                  # Validated server-side loader
+    │   └── storage.ts               # localStorage read/write/merge/format helpers
     ├── app/
     │   ├── globals.css              # Ordered imports of src/styles/*
-    │   ├── layout.tsx               # Newsreader + Plus Jakarta Sans, providers, Header/Footer
-    │   ├── page.tsx                 # Full Himalaya Desert Air Cooler home showcase
+    │   ├── layout.tsx               # Anek fonts + initial CSS color vars
+    │   ├── page.tsx                 # Public showcase wrapper (server loads default.json)
+    │   ├── admin/page.tsx           # 14-tab browser-local admin route (noIndex: true)
     │   ├── not-found.tsx            # Branded 404 page
-    │   ├── robots.ts                # SEO robots.txt route
-    │   └── sitemap.ts               # SEO sitemap.xml route
+    │   ├── robots.ts                # force-static robots.txt (disallows /admin/)
+    │   └── sitemap.ts               # force-static sitemap.xml
     ├── styles/
-    │   ├── tokens.css               # Cool Alpine Editorial palette, type, spacing, motion
-    │   ├── reset.css                # Minimal modern CSS reset
-    │   ├── typography.css           # .eyebrow, .display-title, .section-title, .lead
-    │   └── utilities.css            # .sr-only, .skip-link, prefers-reduced-motion CSS guard
-    ├── components/
-    │   ├── ui/                      # Server-safe primitives: Container, Section, ButtonLink
-    │   ├── layout/                  # Header, Footer, MobileMenu (client leaf w/ Lenis lock)
-    │   ├── motion/                  # Client primitives: presets, MotionProvider,
-    │   │                            #   SmoothScrollProvider, Reveal, StaggerGroup, ParallaxFrame
-    │   └── sections/                # HeroSection, CategorySpotlightSection,
-    │                                #   ModelsShowcaseSection + ModelsInteractiveGrid (client),
-    │                                #   OperationsSection (imported parts, assembly, bulk & logistics),
-    │                                #   CoolingScienceSection, ComparisonTableSection,
-    │                                #   FaqSection + FaqAccordion (client), InquirySection
-    ├── data/                        # site.ts, navigation.ts, coolers.ts, home.ts
-    ├── types/                       # content.ts (+ barrel index.ts)
-    ├── lib/                         # cn.ts, seo.ts (buildMetadata helper)
-    └── hooks/                       # useMediaQuery.ts (SSR-safe useSyncExternalStore)
+    │   ├── tokens.css               # Cool Indian Sign-Painting palette, fonts, motion, z-index
+    │   ├── reset.css
+    │   ├── typography.css
+    │   └── utilities.css
+    ├── hooks/
+    │   └── useReducedMotion.ts      # SSR-safe useSyncExternalStore
+    ├── lib/
+    │   ├── cn.ts
+    │   ├── paths.ts                 # BASE_PATH + resolveAssetSrc + isValidPhotoSrc
+    │   ├── seo.ts                   # buildMetadata helper
+    │   ├── recommend.ts             # Room cooler recommendation math
+    │   ├── cooling.ts               # Stull wet-bulb + evaporative cooling estimator
+    │   ├── cost.ts                  # Daily electricity running cost calculator
+    │   ├── contrast.ts              # WCAG luminance, ratio, contrast warnings
+    │   └── __tests__/
+    │       └── calculations.test.ts # 5 unit tests (Node 22 test runner)
+    └── components/
+        ├── providers/
+        │   └── SiteContentProvider.tsx
+        ├── layout/
+        │   ├── Header.tsx / .module.css
+        │   └── Footer.tsx / .module.css  # Includes /admin link
+        ├── sections/
+        │   ├── HomeShowcase.tsx          # Orders/hides sections from content.layout
+        │   ├── HeroSection.tsx / .module.css
+        │   ├── LineupSection.tsx / .module.css
+        │   ├── RoomSection.tsx / .module.css
+        │   ├── ClimateSection.tsx / .module.css
+        │   ├── BuildSection.tsx / .module.css
+        │   ├── OrderSection.tsx / .module.css
+        │   ├── CompareSection.tsx / .module.css
+        │   └── FaqSection.tsx / .module.css
+        └── admin/
+            ├── adminConfig.ts       # 14-tab schema + 3 palette presets
+            ├── adminHelpers.ts      # Path get/set, CSV export, WebP photo resize
+            └── AdminDesk.tsx / .module.css
 ```
 
 ---
 
-## 4. Design & Motion Tokens Summary
+## 4. Design Tokens Summary
 
 | Token Group | Values |
 | --- | --- |
-| Surface / Ink | `--color-bg: #f7f9fa`, `--color-surface: #edf2f4`, `--color-surface-elevated: #ffffff`, `--color-ink: #111a20`, `--color-ink-muted: #5c6f79` |
-| Accents | `--color-accent: #1d5956` (spruce-teal), `--color-accent-hover: #144240`, `--color-accent-cool: #4d7380`, `--color-accent-tint: #e2eceb` |
-| Fonts | Display: `Newsreader` (`--font-display`), Body/UI: `Plus Jakarta Sans` (`--font-sans`) |
-| Container | Max `80rem` (narrow `48rem`), fluid gutter `clamp(1.25rem, 4vw, 3rem)` |
-| Easing | `outQuint: [0.22, 1, 0.36, 1]`, `inOutCubic: [0.65, 0, 0.35, 1]` |
-| Durations | `fast: 180ms`, `base: 320ms`, `slow: 640ms`, `enter: 720ms` |
-| Springs | `snappy (420/34/0.8)`, `gentle (260/30/1)` |
-
-Full details: [docs/ANIMATION_GUIDELINES.md](./docs/ANIMATION_GUIDELINES.md)
+| Brand Palette (live-editable in `/admin`) | `--hot: #ffd98a`, `--sky: #c2e4f3`, `--blue: #4a6bb0`, `--ink: #293759`, `--pink: #c4477a`, `--rose: #f5d3de`, `--white: #ffffff` |
+| Fonts | Display & Body: `Anek Latin` variable (`75% 125%` stretch), Hindi script: `Anek Devanagari` 800 |
+| Layout | `--max-width: 1240px`, `--header-height: 68px`, `--gutter: max(5vw, 18px)` |
+| Motion | `--ease-spring`, `--ease-out`, `--ease-drive`, durations `120ms`–`800ms` |
 
 ---
 
 ## 5. Commands
 
 ```bash
-npm install        # Install dependencies (not yet run in initial sandbox — see Known Notes)
-npm run dev        # Start local Next.js dev server
-npm run typecheck  # tsc --noEmit
-npm run lint       # eslint . (flat config, Core Web Vitals + TS)
-npm run build      # Production build
-npm run check      # typecheck && lint && build
+npm install                                    # Install dependencies
+npm run dev                                    # Local Next.js dev server
+npm run typecheck                              # tsc --noEmit
+npm run lint                                   # eslint .
+npm run test                                   # Node 22 unit tests (5 tests)
+npm run build                                  # Static export to out/ (root path)
+NEXT_PUBLIC_BASE_PATH=/Himalaya npm run build  # Static export for GitHub Pages subpath
+npm run check                                  # typecheck && lint && test && build
 ```
 
 ---
 
-## 6. Known Notes & Pending Data/Verification
+## 6. Known Notes & Verification
 
-- **Dependencies not installed in VM yet:** Outbound traffic to `registry.npmjs.org` returned `EAI_AGAIN` inside this sandbox, so `node_modules/` and `package-lock.json` are not generated yet. Run `npm install && npm run check` once online.
-- **Placeholder contact & indicative specs:** Replace editable contact details (`email`, `phoneLabel`, `regionLabel`) in `src/data/site.ts`, update `mailto:` in `src/data/home.ts`, and verify final factory datasheets/model names inside `src/data/coolers.ts` before publishing.
+- **`npm run check` passes cleanly** (0 TypeScript errors, 0 ESLint errors/warnings, 5/5 unit tests passing, static export to `out/` with routes `/`, `/admin`, `/_not-found`, `/robots.txt`, `/sitemap.xml`).
+- **GitHub Pages `basePath` build verified:** `NEXT_PUBLIC_BASE_PATH=/Himalaya npm run build` emits `/Himalaya/_next/` URLs cleanly; default root build restored afterward.
+- **Demo-only storage:** Changes in `/admin` and submitted enquiries live in the visitor's browser `localStorage` only. Use `/admin` → **Backup and reset** to export a JSON backup or restore original defaults.
+- **Benign Node warning in tests:** Node 22 logs `ExperimentalWarning` and `MODULE_TYPELESS_PACKAGE_JSON` during `npm run test`; `"type": "module"` was intentionally omitted to avoid disrupting Next/ESLint config loading.
+- **Manual browser QA recommended:** Visually check hero ribbon physics, draggable knob, room plan SVG, weather pad slider, truck drop animation, and all 14 `/admin` tabs in a browser before publishing.
 
 ---
 
 ## 7. Next Steps (Backlog)
 
-- [x] Select stack (Next.js 16 + TS + CSS Modules/Tokens + Motion 14 + Lenis 1.3.26+)
-- [x] Build Cool Alpine Editorial design tokens, typography, and motion primitives
-- [x] Generate cohesive bespoke photography for Hero, Desert Coolers (65L / 90L / 110L), and Honeycomb macro
-- [x] Build complete home showcase (Hero, Category Spotlight, Models + Spec Drawer, Science, Comparison Table, FAQ Accordion, Inquiry, Mobile Menu)
-- [ ] Run `npm install && npm run check` online and commit `package-lock.json`
-- [ ] Swap in verified Himalaya contact info (`src/data/site.ts`, `src/data/home.ts`) and final factory specs/prices (`src/data/coolers.ts`)
-- [ ] Add multi-page routes if needed (`/models/[slug]`, `/about`, `/contact`) and register in `src/app/sitemap.ts`
-- [ ] Add additional cooler categories (`personal`, `tower`, `commercial`) when ready — types already support them
-- [ ] Run Lighthouse & `prefers-reduced-motion` manual QA before launch
+- [x] Create separate `redesign` branch (leaving `main` and `gh-pages` untouched)
+- [x] Extract Anek fonts, 5 deduplicated WebP photos, and `src/content/default.json` from `himalaya-preview.html`
+- [x] Configure static export (`output: "export"`, `trailingSlash: true`, optional `NEXT_PUBLIC_BASE_PATH`)
+- [x] Remove `lenis`, `motion`, and unused v1 source files/images on `redesign`
+- [x] Implement v2 styles, calculation helpers + unit tests, Zod schema, and all 8 interactive sections
+- [x] Port full 14-tab browser-local admin to `/admin` (with footer link visible, `noindex`, CSV export, photo resize, contrast check, backup/reset)
+- [x] Verify `npm run check` and `NEXT_PUBLIC_BASE_PATH=/Himalaya npm run build`
+- [ ] Run manual visual/interactive QA in a real browser (`npm run dev`)
+- [ ] Update `AGENTS.md` and `docs/` to reflect v2 (no Lenis/Motion) when merging `redesign`
+- [ ] Commit `redesign` changes and deploy to a preview/Pages branch when ready
 
 ---
 
-## 8. New Session Starter Prompt (Copy-Paste)
-
-> Read `SESSION.md` and `AGENTS.md` first (do not scan the whole repo). Follow the architecture, token, and motion rules defined there. Next task: _[describe task here]_. When finished, update `SESSION.md` (status, completed items, any new files/decisions, and session log).
-
----
-
-## 9. End-of-Session Update Protocol
-
-Before closing a session, update:
-1. `Last updated` and `Status` at the top.
-2. Section 3 if new top-level folders, routes, assets, or primitives were added.
-3. Section 6 for any blockers or verification status changes.
-4. Section 7 checkboxes (`[x]` done, add new follow-ups).
-5. Append one concise row to Section 10.
-
----
-
-## 10. Session Log
+## 8. Session Log
 
 | Date | Summary | Verification |
 | --- | --- | --- |
 | 2026-12-26 | Selected stack (Next.js 16 + TS + CSS Modules/Tokens + Motion 14 + Lenis 1.3.26+), scaffolded scalable `src/` architecture, design tokens, motion primitives, starter homepage, `SESSION.md`, `AGENTS.md`, and `docs/`. | Static review only — `registry.npmjs.org` unreachable (`EAI_AGAIN`) in sandbox. |
-| 2026-12-26 | Pivoted to **Himalaya Air Cooler** (Desert Series) with **Cool Alpine Editorial** tokens, generated 5 bespoke product/editorial images in `public/images/`, built full home showcase (Hero, Desert Spotlight, 3-model Lineup + interactive Spec Drawer, Evaporative Science, Comparison Table, FAQ Accordion, Inquiry, Mobile Menu), and removed unused starter sections. | Static checks passed (zero forbidden patterns, zero raw hex in `src/components/`, all 5 image assets verified); `npm install && npm run check` pending online access. |
-| 2026-12-26 | Added **Manufacturing & Fulfillment** (`OperationsSection`) highlighting imported component sourcing, in-house assembly, bulk orders, and end-to-end customer logistics; updated nav/hero/models/drawer/FAQ/inquiry copy and alternated section surface tones; refreshed standalone customer demo preview artifact. | Static checks passed (zero forbidden patterns, zero raw hex in `src/components/`, section anchors verified). |
-| 2026-12-26 | Generated 2 extra `16:9` carousel images (`himalaya-assembly.jpg`, `himalaya-veranda.jpg`), added **HeroCarousel** + `src/data/carousel.ts` on `main`, and deployed upgraded **`gh-pages`** live demo with 3-slide carousel, interactive spinning cooler airflow demo (curtains, leaves, mist, flowing words), **Show Interest** lead capture modal, and **Admin Portal** (`admin` / `admin`, `localStorage`-backed leads CSV export + live product/content editing). | JS syntax verified (`node --check`), GitHub Pages deployed on `gh-pages`. |
-| 2026-12-26 | Generated 2 matte obsidian-black desert cooler photos (`noir-75.jpg`, `obsidian-110.jpg`), removed the separate cooler control box, and blended the live spinning airflow stage directly with the 4-model **White & Matte Black** lineup (small cooler gentle air → big cooler fast turbo air) on **`gh-pages`**; synced `src/data/coolers.ts` and images to **`main`**. | JS syntax verified (`node --check`), pushed to `gh-pages` and `main`. |
+| 2026-12-26 | Pivoted to **Himalaya Air Cooler** (Desert Series) with **Cool Alpine Editorial** tokens, generated 5 bespoke product/editorial images in `public/images/`, built full home showcase. | Static checks passed; `npm install && npm run check` pending online access. |
+| 2026-12-26 | Added **Manufacturing & Fulfillment** (`OperationsSection`) and refreshed standalone customer demo preview artifact. | Static checks passed. |
+| 2026-12-26 | Added `HeroCarousel` on `main` and deployed upgraded `gh-pages` live demo with lead capture & local admin portal. | `node --check` passed; pushed to `gh-pages`. |
+| 2026-12-26 | Generated matte obsidian-black cooler photos (`noir-75.jpg`, `obsidian-110.jpg`), blended 4-model lineup with live airflow stage on `gh-pages`, synced to `main`. | `node --check` passed; pushed to `gh-pages` and `main`. |
+| 2026-12-28 | Implemented **v2 redesign** on new branch **`redesign`** (`main` & `gh-pages` untouched): extracted Anek fonts, 5 WebP photos, and `src/content/default.json`; configured static export with optional `NEXT_PUBLIC_BASE_PATH`; removed `lenis`, `motion`, and legacy v1 files; built Zod v4 schema, pure calculation libs + unit tests, all 8 interactive sections, and full 14-tab browser-local `/admin` (with `noindex`, Excel CSV export, WebP upload resize, contrast checks, undo, JSON backup/reset). Fixed `allowImportingTsExtensions`, `OrderSection` purity/ref lint errors, and `AdminDesk` `useCallback` warning. | `npm run check` passed (0 TS errors, 0 ESLint errors/warnings, 5/5 tests pass, static export built); `NEXT_PUBLIC_BASE_PATH=/Himalaya` build verified; `out/index.html` and `out/admin/index.html` each have 1 `<h1>`, `admin` has `noindex` and `robots.txt` disallows `/admin/`. |
+| 2026-12-28 | Ran live preview at `http://localhost:3000`: fixed `OrderSection.tsx` floating-point SSR/client hydration mismatch (`.toFixed(2)` on radian wheel/flower SVG coords) and `Header.module.css` nav wrapping (`white-space: nowrap`, fluid gap, `980px` breakpoint). Rebuilt with `NEXT_PUBLIC_BASE_PATH=/Himalaya/v2` and `NEXT_PUBLIC_SITE_URL=https://shubho3.github.io/Himalaya/v2/`, committed & pushed `redesign`, and deployed `out/` to `v2/` on `gh-pages` (keeping v1 live at `/`). | Browser verified 0 console errors / single-line nav / all images & sections; `typecheck`, `lint`, `test` (5/5), and `/Himalaya/v2` static export passed; pushed `redesign` and `gh-pages`. |

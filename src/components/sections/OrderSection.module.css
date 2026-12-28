@@ -1,0 +1,199 @@
+.section {
+  background-color: var(--hot);
+  padding-bottom: 0;
+}
+
+.truckLine {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.road {
+  position: relative;
+  margin-top: 26px;
+  height: min(38vw, 400px);
+  border-bottom: clamp(20px, 3vw, 40px) solid var(--ink);
+  overflow: hidden;
+  margin-inline: calc(50% - 50vw);
+}
+
+.truck {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  height: 100%;
+  translate: -50% 0;
+  transition: transform 1.6s var(--ease-drive);
+}
+
+.truckGo {
+  transform: translateX(130vw);
+}
+
+.wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.truckGo .wheel {
+  animation: roll 0.5s linear infinite;
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.crate {
+  animation: drop 0.42s var(--ease-spring) backwards;
+}
+
+@keyframes drop {
+  from {
+    transform: translateY(-190px);
+  }
+}
+
+.desk {
+  background-color: var(--white);
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(34px, 5vw, 64px) max(5vw, 18px, calc(50vw - 620px))
+    clamp(56px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px clamp(28px, 6vw, 90px);
+}
+
+.deskHeading {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.qtyRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 2px solid var(--ink);
+  padding: 8px 0;
+}
+
+.qtyImg {
+  height: 62px;
+  width: 48px;
+  object-fit: contain;
+}
+
+.qtyLabel {
+  flex: 1;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.qtyLabel small {
+  display: block;
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.qtyBtn {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--ink);
+  color: var(--white);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  flex: none;
+  transition: transform var(--duration-press);
+}
+
+.qtyBtn:active {
+  transform: scale(0.9);
+}
+
+.qtyInput {
+  width: 62px;
+  height: 46px;
+  text-align: center;
+  border: 0;
+  font-weight: 800;
+  font-size: 24px;
+  background: none;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.qtyInput::-webkit-inner-spin-button {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.note {
+  margin-top: 12px;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.formHeading {
+  font-size: 28px;
+  margin: 0;
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.form input,
+.form select {
+  display: block;
+  width: 100%;
+  height: 50px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px 0;
+  background-color: var(--white);
+  font-size: 17px;
+}
+
+.bad {
+  border-color: var(--pink) !important;
+  box-shadow: 0 0 0 2px var(--pink);
+}
+
+.err {
+  color: color-mix(in srgb, var(--pink) 88%, #000000);
+  font-weight: 700;
+}
+
+.done {
+  background-color: var(--sky);
+  padding: 24px;
+}
+
+.doneHeading {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.msg {
+  white-space: pre-wrap;
+  font: inherit;
+  margin: 12px 0 18px;
+}
+
+.waBtn {
+  margin: 0 12px 12px 0;
+}
+
+@media (max-width: 760px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

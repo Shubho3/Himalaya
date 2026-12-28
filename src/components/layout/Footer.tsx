@@ -1,55 +1,111 @@
+"use client";
+
 import Link from "next/link";
-import { Container } from "@/components/ui";
-import { footerNav } from "@/data/navigation";
-import { siteConfig } from "@/data/site";
+import { useSiteContent } from "@/components/providers/SiteContentProvider";
+import { cn } from "@/lib/cn";
 import styles from "./Footer.module.css";
 
+function renderLines(text: string) {
+  const lines = text.split("\n");
+  return lines.map((line, i) => (
+    <span key={i}>
+      {i > 0 ? <br /> : null}
+      {line}
+    </span>
+  ));
+}
+
 export function Footer() {
-  const year = new Date().getFullYear();
+  const { content } = useSiteContent();
+  const navLinks = content.layout.filter((item) => item.show && item.menu.trim() !== "");
+  const c = content.contact;
+  const waDigits = c.whatsapp.replace(/\D/g, "");
+  const hasContact = Boolean(c.phone || waDigits || c.email || c.address);
 
   return (
     <footer className={styles.footer}>
-      <Container>
-        <div className={styles.grid}>
-          <div className={styles.brandGroup}>
-            <span className={styles.brand}>{siteConfig.name}</span>
-            <p className={styles.tagline}>{siteConfig.tagline}</p>
+      <svg
+        className={styles.peaks}
+        viewBox="0 0 1440 170"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 170V120L170 40l120 70L470 10l170 110 120-60 190 80 170-120 140 90 180-60v120z"
+          fill="var(--sky)"
+        />
+        <path
+          d="M0 170v-20l240-60 190 60 230-80 260 90 220-70 300 60v20z"
+          fill="var(--blue)"
+        />
+      </svg>
+
+      <div className={styles.foot}>
+        <div className={styles.inner}>
+          <div>
+            <b className={styles.big} lang="hi">
+              {content.brand.script}
+            </b>
+            <p>{content.footer.text}</p>
           </div>
 
-          <div>
-            <h2 className={styles.colHeading}>Navigation</h2>
-            <nav aria-label="Footer navigation">
-              <ul className={styles.links}>
-                {footerNav.map((item) => (
-                  <li key={item.href + item.label}>
-                    <Link href={item.href} className={styles.link}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+          <ul className={styles.list}>
+            {navLinks.map((item) => (
+              <li key={item.id}>
+                <a className={styles.link} href={`#${item.id}`}>
+                  {item.menu}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link className={styles.link} href="/admin">
+                Admin
+              </Link>
+            </li>
+          </ul>
 
-          <div>
-            <h2 className={styles.colHeading}>Contact</h2>
-            <p className={styles.detailText}>
-              <a href={`mailto:${siteConfig.email}`} className={styles.link}>
-                {siteConfig.email}
-              </a>
+          <div className={styles.contact}>
+            {c.phone ? (
+              <p>
+                <a
+                  className={styles.contactLink}
+                  href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}
+                >
+                  {c.phone}
+                </a>
+              </p>
+            ) : null}
+            {waDigits ? (
+              <p>
+                <a
+                  className={styles.contactLink}
+                  href={`https://wa.me/${waDigits}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp {c.whatsapp}
+                </a>
+              </p>
+            ) : null}
+            {c.email ? (
+              <p>
+                <a className={styles.contactLink} href={`mailto:${c.email}`}>
+                  {c.email}
+                </a>
+              </p>
+            ) : null}
+            {c.address ? <p>{renderLines(c.address)}</p> : null}
+
+            <p className={hasContact ? styles.hours : styles.hoursFlush}>
+              {renderLines(c.hours)}
             </p>
-            <p className={styles.detailText}>{siteConfig.hoursLabel}</p>
-            <p className={styles.detailText}>{siteConfig.regionLabel}</p>
+
+            {!hasContact && c.missing ? (
+              <p className={cn("small", styles.missing)}>{c.missing}</p>
+            ) : null}
           </div>
         </div>
-
-        <div className={styles.bottom}>
-          <p>
-            {year} {siteConfig.name}. All specifications are indicative pending final SKU confirmation.
-          </p>
-          <p>Desert Evaporative Cooling — India</p>
-        </div>
-      </Container>
+      </div>
     </footer>
   );
 }

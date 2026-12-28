@@ -1,0 +1,394 @@
+{
+  "look": {
+    "hot": "#ffd98a",
+    "sky": "#c2e4f3",
+    "blue": "#4a6bb0",
+    "pink": "#c4477a",
+    "rose": "#f5d3de",
+    "ink": "#293759"
+  },
+  "brand": {
+    "script": "हिमालय",
+    "name": "Himalaya Air Cooler",
+    "logo": "",
+    "menu": "Menu",
+    "cta": "Get a quote"
+  },
+  "hero": {
+    "title": "Turn the desert down.",
+    "text": "Himalaya assembles desert coolers from 65 to 110 litres and supplies them in bulk to dealers, showrooms and institutions across India.",
+    "button": "Load a bulk order",
+    "button2": "Size my room",
+    "off": "Off",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "photo": "/images/site/photo-1.webp",
+    "alt": "Obsidian 110 desert cooler in matte black",
+    "startSpeed": 2,
+    "gx": 39,
+    "gy": 13,
+    "gw": 56,
+    "gh": 49
+  },
+  "coolers": {
+    "title": "Four coolers, two colours",
+    "text": "White or matte black. Pick one to see how far it throws air and what it needs to run."
+  },
+  "room": {
+    "title": "Drag the corner to match your room",
+    "text": "The plan picks a cooler by floor area and shows how much of the room its air reaches.",
+    "length": "Length",
+    "width": "Width",
+    "hours": "Hours a day",
+    "rate": "Your rate, ₹ per unit",
+    "maxLength": 60,
+    "maxWidth": 40,
+    "startLength": 26,
+    "startWidth": 20,
+    "startHours": 10,
+    "startRate": 8,
+    "currency": "₹",
+    "area": "{length} × {width} ft is {area} sq ft",
+    "fits": "Its {throw} ft throw covers the full length.",
+    "short": "Its air reaches {throw} of your {length} ft. Put it on the longer wall, or ask us about a second unit.",
+    "tip": "Keep a door or window open opposite the cooler.",
+    "cost": "{cost} a day",
+    "units": "{units} units of electricity at {watts} W",
+    "unit": "ft"
+  },
+  "climate": {
+    "title": "Will it cool your air?",
+    "text": "A desert cooler works by evaporating water, so dry heat suits it and humid heat does not. Set your weather and see.",
+    "inLabel": "Air going in",
+    "outLabel": "Air coming out",
+    "tempLabel": "Outside temperature",
+    "humLabel": "Humidity",
+    "note": "Estimate for a well-wetted honeycomb pad at 80% efficiency. Not a tested figure for a Himalaya model.",
+    "photo": "/images/site/photo-2.webp",
+    "efficiency": 80,
+    "startTemp": 43,
+    "startHum": 18,
+    "days": [
+      {
+        "label": "Dry May afternoon",
+        "temp": 43,
+        "humidity": 18
+      },
+      {
+        "label": "Before the monsoon",
+        "temp": 38,
+        "humidity": 42
+      },
+      {
+        "label": "Monsoon day",
+        "temp": 32,
+        "humidity": 78
+      }
+    ],
+    "good": "About {drop} degrees cooler. This is the weather desert coolers are made for.",
+    "ok": "About {drop} degrees cooler. Useful, as long as the room has good cross-ventilation.",
+    "poor": "Only about {drop} degrees cooler. On a day this humid, a desert cooler mostly works as a strong fan."
+  },
+  "build": {
+    "title": "Imported parts, put together by us",
+    "text": "Pull the cooler apart to see what goes inside, then close it up again.",
+    "slider": "Pull apart",
+    "notes": [
+      {
+        "title": "Checked before it’s packed",
+        "text": "Parts are inspected as they arrive. Every cabinet is fitted, wired and balanced, then airflow, pump flow and the tank are tested."
+      },
+      {
+        "title": "Sent by the same team",
+        "text": "We pack, book freight, load and coordinate delivery, for one showroom batch or stock through the season. Spares come through the same import channels."
+      }
+    ],
+    "parts": [
+      {
+        "title": "Honeycomb pads",
+        "text": "Dense cellulose pads on three sides hold the water. Air passes through them and loses its heat."
+      },
+      {
+        "title": "Water tank and pump",
+        "text": "A small pump lifts water from the tank to the top of the pads, over and over."
+      },
+      {
+        "title": "Fan and motor",
+        "text": "A 14 to 18 inch fan on an imported motor. Each one is balanced after fitting."
+      },
+      {
+        "title": "Cabinet and louvres",
+        "text": "The shell and air-directing louvres, finished in white or matte black, on casters."
+      }
+    ]
+  },
+  "order": {
+    "title": "Load the truck",
+    "howMany": "How many of each?",
+    "note": "Each cooler drawn on the truck stands for 5 units. The drawing isn’t a freight plan.",
+    "formTitle": "Where should we send the quote?",
+    "name": "Your name",
+    "phone": "Phone or WhatsApp",
+    "city": "Delivery city",
+    "buyer": "You are buying for",
+    "send": "Get my quote",
+    "doneTitle": "Your order is ready to send",
+    "doneText": "This is a preview, so nothing was sent. On the live site this message reaches your sales team.",
+    "change": "Change the order",
+    "buyers": [
+      "A dealership or showroom",
+      "A business or institution",
+      "My home"
+    ],
+    "step": 5,
+    "add": "Put {step} {model} on the truck",
+    "loaded": "{total} coolers on board",
+    "more": ", and the rest on a second truck",
+    "empty": "The truck is empty. Add coolers below.",
+    "whatsapp": "Send it on WhatsApp",
+    "errEmpty": "Add at least one cooler to the truck.",
+    "errName": "your name",
+    "errPhone": "a phone number with at least 10 digits",
+    "errCity": "your delivery city",
+    "deliver": "Deliver to {city}",
+    "buyingFor": "For: {buyer}",
+    "total": "Total: {total} coolers"
+  },
+  "compare": {
+    "title": "Side by side",
+    "first": "First",
+    "second": "Second",
+    "model": "Model",
+    "reach": "{model} throws air {throw} ft"
+  },
+  "faq": {
+    "title": "Before you order",
+    "items": [
+      {
+        "q": "Do you take bulk orders and handle shipping?",
+        "a": "Yes. We supply dealers, distributors, showrooms and commercial buyers. Once your model mix and quantities are confirmed, we manage packing, freight booking and delivery."
+      },
+      {
+        "q": "Do all models come in white and black?",
+        "a": "Crest 65 and Apex 90 are white. Noir 75 and Obsidian 110 are matte black. Tell us the finish you need when you ask for a quote."
+      },
+      {
+        "q": "Should I keep a window open?",
+        "a": "Yes. Open a window or door opposite the cooler so humid air can leave and fresh cooled air keeps moving through."
+      },
+      {
+        "q": "Will it run on a home inverter?",
+        "a": "There is no compressor, only a fan motor and a small pump. The four models draw 160 to 240 W, which suits standard home inverters."
+      },
+      {
+        "q": "How often do I clean it?",
+        "a": "Drain and rinse the tank every one to two weeks in summer, more often with hard water. Flush the pads with plain water at the start and end of the season, and dry them before storing."
+      }
+    ]
+  },
+  "footer": {
+    "text": "Desert coolers, assembled in-house and delivered in bulk."
+  },
+  "contact": {
+    "phone": "",
+    "whatsapp": "",
+    "email": "",
+    "address": "",
+    "hours": "Monday to Saturday\n10:00 am to 6:30 pm IST",
+    "missing": "Preview: your real phone, WhatsApp, email and address go here. Add them in admin."
+  },
+  "seo": {
+    "title": "Himalaya redesign preview",
+    "description": "Himalaya assembles desert air coolers from 65 to 110 litres and supplies them in bulk across India, with freight handled."
+  },
+  "layout": [
+    {
+      "id": "home",
+      "menu": "",
+      "show": true
+    },
+    {
+      "id": "coolers",
+      "menu": "Coolers",
+      "show": true
+    },
+    {
+      "id": "room",
+      "menu": "Size a room",
+      "show": true
+    },
+    {
+      "id": "climate",
+      "menu": "Will it cool?",
+      "show": true
+    },
+    {
+      "id": "build",
+      "menu": "How it’s built",
+      "show": true
+    },
+    {
+      "id": "order",
+      "menu": "",
+      "show": true
+    },
+    {
+      "id": "compare",
+      "menu": "Compare",
+      "show": true
+    },
+    {
+      "id": "faq",
+      "menu": "Questions",
+      "show": true
+    }
+  ],
+  "models": [
+    {
+      "id": "crest-65",
+      "name": "Crest 65",
+      "litres": 65,
+      "area": 450,
+      "throw": 38,
+      "watts": 160,
+      "fan": "14 in (355 mm)",
+      "finish": "White",
+      "dark": false,
+      "airflow": "3,400",
+      "pads": "3-side honeycomb",
+      "gauge": "Front sight tube",
+      "best": "Bedrooms and compact rooms",
+      "text": "A quiet cooler tuned for gentle airflow through the night. It rolls on four casters and drains from the back.",
+      "photo": "/images/site/photo-3.webp",
+      "order": 10,
+      "show": true,
+      "extra": []
+    },
+    {
+      "id": "noir-75",
+      "name": "Noir 75",
+      "litres": 75,
+      "area": 550,
+      "throw": 42,
+      "watts": 175,
+      "fan": "15 in (380 mm)",
+      "finish": "Matte black",
+      "dark": true,
+      "airflow": "3,950",
+      "pads": "3-side honeycomb",
+      "gauge": "Front sight tube",
+      "best": "Lounges and studios",
+      "text": "A mid-size cooler with steady airflow and a black finish that resists scuffs.",
+      "photo": "/images/site/photo-4.webp",
+      "order": 0,
+      "show": true,
+      "extra": []
+    },
+    {
+      "id": "apex-90",
+      "name": "Apex 90",
+      "litres": 90,
+      "area": 650,
+      "throw": 48,
+      "watts": 195,
+      "fan": "16 in (406 mm)",
+      "finish": "White",
+      "dark": false,
+      "airflow": "4,600",
+      "pads": "3-side honeycomb",
+      "gauge": "Front sight tube",
+      "best": "Large halls and open homes",
+      "text": "Pushes a strong breeze across an open room. An ice tray helps on the hottest afternoons.",
+      "photo": "/images/site/photo-5.webp",
+      "order": 15,
+      "show": true,
+      "extra": []
+    },
+    {
+      "id": "obsidian-110",
+      "name": "Obsidian 110",
+      "litres": 110,
+      "area": 900,
+      "throw": 58,
+      "watts": 240,
+      "fan": "18 in (457 mm)",
+      "finish": "Matte black",
+      "dark": true,
+      "airflow": "6,200",
+      "pads": "3-side high-density honeycomb",
+      "gauge": "Wide level gauge",
+      "best": "Big halls, verandas and shops",
+      "text": "The largest tank and the longest throw. Lockable heavy casters hold it steady on stone or tile.",
+      "photo": "/images/site/photo-1.webp",
+      "order": 20,
+      "show": true,
+      "extra": []
+    }
+  ],
+  "specs": [
+    {
+      "key": "litres",
+      "label": "Tank",
+      "value": "{v} litres",
+      "card": true,
+      "show": true
+    },
+    {
+      "key": "area",
+      "label": "Room size",
+      "value": "Up to {v} sq ft",
+      "card": true,
+      "show": true
+    },
+    {
+      "key": "throw",
+      "label": "Air throw",
+      "value": "{v} ft",
+      "card": false,
+      "show": true
+    },
+    {
+      "key": "airflow",
+      "label": "Air delivery",
+      "value": "About {v} m³/hr",
+      "card": true,
+      "show": true
+    },
+    {
+      "key": "watts",
+      "label": "Power",
+      "value": "{v} W",
+      "card": true,
+      "show": true
+    },
+    {
+      "key": "fan",
+      "label": "Fan",
+      "value": "{v}",
+      "card": true,
+      "show": true
+    },
+    {
+      "key": "pads",
+      "label": "Pads",
+      "value": "{v}",
+      "card": false,
+      "show": true
+    },
+    {
+      "key": "gauge",
+      "label": "Water level",
+      "value": "{v}",
+      "card": false,
+      "show": true
+    },
+    {
+      "key": "finish",
+      "label": "Finish",
+      "value": "{v}",
+      "card": true,
+      "show": true
+    }
+  ]
+}

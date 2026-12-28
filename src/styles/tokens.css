@@ -1,85 +1,72 @@
-/*
- * Himalaya Air Cooler Design Tokens — Cool Alpine Editorial
- * Single source of truth for palette, spacing, typography, radii, elevation, and motion.
- * Never hard-code raw hex colors, durations, or easing curves inside component CSS Modules.
- */
-
 :root {
-  /* Palette — Cool Alpine Editorial */
-  --color-bg: #f7f9fa;
-  --color-surface: #edf2f4;
-  --color-surface-elevated: #ffffff;
-  --color-ink: #111a20;
-  --color-ink-secondary: #3b4b54;
-  --color-ink-muted: #5c6f79;
-  --color-accent: #1d5956;
-  --color-accent-hover: #144240;
-  --color-accent-contrast: #f7f9fa;
-  --color-accent-cool: #4d7380;
-  --color-accent-tint: #e2eceb;
-  --color-border: rgba(17, 26, 32, 0.11);
-  --color-border-strong: rgba(17, 26, 32, 0.22);
-  --color-backdrop: rgba(17, 26, 32, 0.42);
-  --color-focus-ring: rgba(29, 89, 86, 0.48);
+  color-scheme: light;
+
+  /* Brand palette (editable live via Admin → Colours) */
+  --hot: #ffd98a;
+  --sky: #c2e4f3;
+  --blue: #4a6bb0;
+  --ink: #293759;
+  --pink: #c4477a;
+  --rose: #f5d3de;
+  --white: #ffffff;
+
+  /* Supporting scene & illustration tones */
+  --color-sun-ring: #ebb059;
+  --color-sun-core: #faf3d7;
+  --color-dune-far: #ebbc5f;
+  --color-dune-mid: #e7af60;
+  --color-dune-light: #eec372;
+  --color-cactus: #c68b55;
+  --color-sand-ground: #da9c59;
+  --color-cloud: #daeff7;
+  --color-peak-far: #8dbeda;
+  --color-peak-mid: #6d9cc3;
+  --color-pine: #587ea8;
+  --color-snow-ground: #e9f6fa;
+  --color-blade: #c3d3e8;
+  --color-pad-base: #bd936a;
+  --color-pad-line: #917153;
+  --color-truck-cab: #e27c66;
+  --color-cooler-dark: #41454f;
+  --color-cooler-dark-alt: #4a4e58;
+  --color-air-hot: #d9805f;
+  --color-ribbon-green: #5fae8a;
+  --color-ribbon-coral: #ec8f74;
+  --color-ribbon-white-back: #d5e1ec;
 
   /* Typography */
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-anek-latin), "Trebuchet MS", sans-serif;
+  --font-sans: var(--font-anek-latin), "Trebuchet MS", sans-serif;
+  --font-devanagari: var(--font-anek-devanagari), sans-serif;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --text-xl: clamp(1.25rem, 1.1rem + 0.45vw, 1.5625rem);
-  --text-2xl: clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem);
-  --text-3xl: clamp(2.625rem, 1.85rem + 3vw, 4.75rem);
+  /* Layout & Spacing */
+  --max-width: 1240px;
+  --header-height: 68px;
+  --gutter: max(5vw, 18px);
+  --band-pad-y: clamp(56px, 8vw, 112px);
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
 
-  --leading-tight: 1.03;
-  --leading-snug: 1.18;
-  --leading-normal: 1.6;
+  /* Z-index layers */
+  --z-scene-far: -2;
+  --z-scene-cool: -1;
+  --z-stage: 1;
+  --z-ribbon: 2;
+  --z-hero-fg: 3;
+  --z-sticky: 20;
+  --z-overlay: 30;
 
-  --tracking-tight: -0.03em;
-  --tracking-snug: -0.015em;
-  --tracking-normal: 0;
-  --tracking-wide: 0.09em;
-
-  /* Spacing Rhythm (4px base unit) */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: clamp(4.5rem, 3rem + 5vw, 8rem);
-
-  /* Layout */
-  --container-max: 80rem;
-  --container-narrow: 48rem;
-  --container-gutter: clamp(1.25rem, 4vw, 3rem);
-  --header-height: 4.5rem;
-
-  /* Radii */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-pill: 9999px;
-
-  /* Elevation */
-  --shadow-soft: 0 18px 42px -22px rgba(17, 26, 32, 0.16);
-  --shadow-panel: -16px 0 48px -20px rgba(17, 26, 32, 0.2);
-
-  /* Layers */
-  --z-base: 1;
-  --z-header: 40;
-  --z-overlay: 60;
-  --z-modal: 80;
-
-  /* Motion Curves & Durations (mirrored in src/components/motion/presets.ts) */
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
-  --duration-fast: 180ms;
-  --duration-base: 320ms;
-  --duration-slow: 640ms;
+  /* Motion curves & durations */
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-drive: cubic-bezier(0.6, -0.12, 0.8, 0.5);
+  --duration-press: 120ms;
+  --duration-fast: 160ms;
+  --duration-mid: 250ms;
+  --duration-base: 300ms;
+  --duration-spring: 350ms;
+  --duration-theme: 400ms;
+  --duration-shelf: 450ms;
+  --duration-slow: 800ms;
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/data/site";
+import { loadSiteContent } from "@/content/load";
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://shubho3.github.io/Himalaya/";
 
 interface PageMetadataInput {
   title?: string;
@@ -8,34 +10,41 @@ interface PageMetadataInput {
   noIndex?: boolean;
 }
 
+export function getSiteUrl(): string {
+  return SITE_URL;
+}
+
 export function buildMetadata({
   title,
-  description = siteConfig.description,
+  description,
   path = "/",
   noIndex = false,
 }: PageMetadataInput = {}): Metadata {
-  const fullTitle = title ? `${title} — ${siteConfig.name}` : siteConfig.name;
-  const canonicalUrl = new URL(path, siteConfig.url).toString();
+  const content = loadSiteContent();
+  const resolvedTitle = title ?? content.seo.title ?? content.brand.name;
+  const resolvedDescription = description ?? content.seo.description;
+  const base = new URL(SITE_URL);
+  const canonicalUrl = new URL(path.replace(/^\/+/, ""), base.href.endsWith("/") ? base.href : `${base.href}/`).toString();
 
   return {
-    title: fullTitle,
-    description,
-    metadataBase: new URL(siteConfig.url),
+    title: resolvedTitle,
+    description: resolvedDescription,
+    metadataBase: base,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: fullTitle,
-      description,
+      title: resolvedTitle,
+      description: resolvedDescription,
       url: canonicalUrl,
-      siteName: siteConfig.name,
-      locale: siteConfig.locale,
+      siteName: content.brand.name,
+      locale: "en_IN",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: fullTitle,
-      description,
+      title: resolvedTitle,
+      description: resolvedDescription,
     },
     robots: noIndex
       ? { index: false, follow: false }

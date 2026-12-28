@@ -1,0 +1,129 @@
+.section {
+  background-color: var(--white);
+  padding-bottom: 0;
+  padding-inline: 0;
+}
+
+.headWrap {
+  padding-inline: var(--gutter);
+}
+
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.dayBtn {
+  border: 2px solid var(--ink);
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  min-height: 46px;
+  padding: 5px 16px 0;
+}
+
+.dayBtn:hover {
+  background-color: var(--hot);
+}
+
+.wx {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(70px, 16vw, 220px) minmax(0, 1fr);
+  height: clamp(300px, 38vw, 470px);
+  margin-top: 38px;
+  overflow: hidden;
+}
+
+.pane {
+  padding: clamp(18px, 4vw, 52px) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: background-color var(--duration-theme);
+}
+
+.paneRight {
+  text-align: right;
+}
+
+.tempNum {
+  position: relative;
+  z-index: var(--z-stage);
+  font-size: clamp(56px, 13vw, 190px);
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.paneLabel {
+  position: relative;
+  z-index: var(--z-stage);
+  font-weight: 700;
+  font-size: clamp(15px, 1.8vw, 20px);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.padImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ctl {
+  background-color: var(--ink);
+  color: var(--white);
+  padding: 26px var(--gutter) 40px;
+}
+
+.ctl :focus-visible {
+  outline-color: var(--white);
+}
+
+.ctlGrid {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+  gap: 18px 44px;
+  align-items: start;
+}
+
+.ctlLabel {
+  font-weight: 600;
+}
+
+.verdict {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.note {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .ctlGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 24px;
+  }
+
+  .verdictWrap {
+    grid-column: 1 / -1;
+  }
+}
